@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────
 #  app/__init__.py
-#  Veltrix – Application Factory
+#  Heartq – Application Factory
 #
 #  Using the factory pattern means we can create multiple instances
 #  of the app (e.g. for testing) without conflicts.

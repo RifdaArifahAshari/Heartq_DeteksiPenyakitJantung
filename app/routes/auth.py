@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------
 #  app/routes/auth.py
-#  Veltrix - Authentication Blueprint
+#  Heartq - Authentication Blueprint
 #
 #  All routes are prefixed with /auth (set in app/__init__.py):
 #    GET  /auth/login    -> login form

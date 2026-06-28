@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────
 #  app/utils/helpers.py
-#  Veltrix – General-purpose helper / utility functions.
+#  Heartq – General-purpose helper / utility functions.
 #
 #  Import these anywhere in the app:
 #      from app.utils.helpers import slugify, truncate, format_datetime
@@ -60,8 +60,8 @@ def slugify(text: str) -> str:
         A clean slug string.
 
     Example:
-        >>> slugify("Hello World! This is Veltrix.")
-        'hello-world-this-is-veltrix'
+        >>> slugify("Hello World! This is Heartq.")
+        'hello-world-this-is-heartq'
     """
     text = text.lower()
     text = re.sub(r"[\s_]+", "-", text)          # spaces/underscores → hyphen

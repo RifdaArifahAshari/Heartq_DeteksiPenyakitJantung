@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------
 #  tests/test_app.py
-#  Veltrix - Basic unit tests using pytest + Flask test client.
+#  Heartq - Basic unit tests using pytest + Flask test client.
 #
 #  Run all tests with:
 #      pytest
@@ -80,9 +80,9 @@ class TestPublicRoutes:
         assert response.status_code == 200
 
     def test_landing_page_contains_branding(self, client):
-        """Landing page should display the Veltrix brand name."""
+        """Landing page should display the Heartq brand name."""
         response = client.get("/")
-        assert b"Veltrix" in response.data
+        assert b"Heartq" in response.data
 
     def test_login_page_loads(self, client):
         """Login page should return HTTP 200."""
@@ -190,7 +190,7 @@ class TestHelpers:
 
     def test_slugify_special_chars(self):
         from app.utils.helpers import slugify
-        assert slugify("Veltrix! Is #1") == "veltrix-is-1"
+        assert slugify("Heartq! Is #1") == "heartq-is-1"
 
     def test_truncate_short_string(self):
         from app.utils.helpers import truncate

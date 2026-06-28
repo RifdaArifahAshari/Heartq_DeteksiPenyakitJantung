@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}Test Model{% endblock %}
-{% block meta_description %}Run a live salary prediction using the deployed Random Forest Regressor model.{% endblock %}
+{% block title %}Uji Model{% endblock %}
+{% block meta_description %}Jalankan prediksi risiko penyakit jantung secara langsung menggunakan model Random Forest
+Classifier.{% endblock %}
 
 {% block content %}
 <section class="vx-dashboard py-5">
@@ -17,11 +18,12 @@
         </div>
         <div class="col">
           <p class="vx-dashboard-greeting mb-0">LIVE INFERENCE</p>
-          <h1 class="vx-dashboard-username mb-0">Test Model</h1>
+          <h1 class="vx-dashboard-username mb-0">Uji Model</h1>
         </div>
         <div class="col-auto">
-          <a href="{{ url_for('main.dashboard') }}" class="btn vx-btn-outline-light btn-sm d-flex align-items-center gap-2">
-            <i class="bi bi-arrow-left"></i> Back to Dashboard
+          <a href="{{ url_for('main.dashboard') }}"
+            class="btn vx-btn-outline-light btn-sm d-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
           </a>
         </div>
       </div>
@@ -30,17 +32,17 @@
     <div class="row g-4 align-items-start">
 
       <!-- ── Input Form ────────────────────────────────────────────── -->
-      <div class="col-lg-6">
+      <div class="col-lg-7">
         <div class="vx-card">
           <div class="vx-card-header d-flex align-items-center gap-2">
             <i class="bi bi-sliders vx-text-primary"></i>
-            Input Parameters
+            Parameter Input Medis
           </div>
           <div class="vx-card-body">
 
             <p class="text-muted small mb-4">
-              Fill in all fields below to generate a salary prediction using the deployed
-              <strong>Random Forest Regressor</strong> model.
+              Isi parameter kesehatan di bawah ini untuk menghasilkan prediksi risiko penyakit jantung menggunakan model
+              <strong>Random Forest Classifier</strong>.
             </p>
 
             <form method="POST" action="{{ url_for('main.test_model') }}" id="predictionForm" novalidate>
@@ -55,129 +57,77 @@
 
               <div class="row g-3">
 
-                <!-- Age -->
-                <div class="col-sm-6">
-                  <label class="vx-form-label" for="Age">
-                    <i class="bi bi-person me-1 vx-text-primary"></i>Age
-                  </label>
-                  <input
-                    type="number"
-                    class="form-control vx-input-field"
-                    id="Age"
-                    name="Age"
-                    min="18" max="70"
-                    placeholder="e.g. 30"
-                    value="{{ result.input_summary.Age if result and result.input_summary else '' }}"
-                    required
-                  />
-                  <div class="vx-form-hint">Range: 18 – 70 years</div>
-                </div>
+                {% set labels = {
+                'age': 'Umur (Tahun)',
+                'sex': 'Jenis Kelamin',
+                'cp': 'Tipe Nyeri Dada (CP)',
+                'trestbps': 'Tekanan Darah Istirahat (mmHg)',
+                'chol': 'Kolesterol Total (mg/dl)',
+                'fbs': 'Gula Darah Puasa > 120 mg/dl',
+                'restecg': 'Hasil EKG Istirahat (restecg)',
+                'thalach': 'Detak Jantung Maksimal (thalach)',
+                'exang': 'Nyeri Dada Saat Beraktivitas (exang)',
+                'oldpeak': 'Depresi ST (oldpeak)',
+                'slope': 'Kemiringan Segmen ST (slope)',
+                'ca': 'Jml Pembuluh Darah Tersumbat (ca)',
+                'thal': 'Kondisi Aliran Darah (thal)'
+                } %}
 
-                <!-- Years of Experience -->
-                <div class="col-sm-6">
-                  <label class="vx-form-label" for="Years_of_Experience">
-                    <i class="bi bi-briefcase me-1 vx-text-accent"></i>Years of Experience
-                  </label>
-                  <input
-                    type="number"
-                    class="form-control vx-input-field"
-                    id="Years_of_Experience"
-                    name="Years_of_Experience"
-                    min="0" max="36" step="0.5"
-                    placeholder="e.g. 5"
-                    value="{{ result.input_summary.Years_of_Experience if result and result.input_summary else '' }}"
-                    required
-                  />
-                  <div class="vx-form-hint">Range: 0 – 36 years</div>
-                </div>
+                {% set hints = {
+                'age': 'Normal: Dewasa (20 - 80 tahun).',
+                'trestbps': 'Normal: 90-120 mmHg. Tinggi: > 130 mmHg.',
+                'chol': 'Normal: < 200 mg/dl. Batas Tinggi: 200-239. Tinggi: ≥ 240.', 'thalach'
+                  : 'Normal: 100-170 bpm (tergantung usia pasien).' , 'oldpeak'
+                  : 'Normal: < 1.0. Risiko Tinggi: > 2.0 (kurangnya oksigen ke jantung).' , 'ca'
+                  : 'Normal: 0 (Tidak ada penyempitan pembuluh). Rentang: 0-3.' , 'sex'
+                  : 'Pilih sesuai jenis kelamin biologis pasien.' , 'cp'
+                  : '0: Khas jantung, 1: Tidak khas, 2: Bukan angina, 3: Tanpa gejala.' , 'fbs'
+                  : '0: Normal (< 120), 1: Tinggi (≥ 120 mg/dl).' , 'restecg'
+                  : '0: Normal, 1: Ada kelainan gelombang, 2: Pembesaran bilik kiri.' , 'exang'
+                  : 'Apakah olahraga/aktivitas berat memicu nyeri dada? (0: Tidak, 1: Ya).' , 'slope'
+                  : 'Respons EKG. 0: Meningkat (Baik), 1: Datar, 2: Menurun (Buruk).' , 'thal'
+                  : '0: Normal, 1: Aliran darah buruk konstan, 2: Aliran memburuk saat olahraga.' } %} <!-- Numeric
+                  fields -->
+                  {% set input_summary = result.input_summary if result and 'input_summary' in result else {} %}
+                  {% for col in ['age', 'trestbps', 'chol', 'thalach', 'oldpeak', 'ca'] %}
+                  <div class="col-sm-6">
+                    <label class="vx-form-label" for="{{ col }}">{{ labels[col] }}</label>
+                    <input type="number" step="any" class="form-control vx-input-field" id="{{ col }}" name="{{ col }}"
+                      placeholder="Masukkan angka..." value="{{ input_summary.get(col, '') }}" required />
+                    <div class="vx-form-hint text-muted mt-1" style="font-size: 0.8rem;"><i
+                        class="bi bi-info-circle me-1"></i>{{ hints[col] }}</div>
+                  </div>
+                  {% endfor %}
 
-                <!-- Gender -->
-                <div class="col-sm-6">
-                  <label class="vx-form-label" for="Gender">
-                    <i class="bi bi-gender-ambiguous me-1 text-info"></i>Gender
-                  </label>
-                  <select class="form-select vx-select-field" id="Gender" name="Gender" required>
-                    <option value="" disabled {% if not (result and result.input_summary.get('Gender')) %}selected{% endif %}>Select gender…</option>
-                    {% for g in options.Gender %}
-                    <option value="{{ g }}"
-                      {% if result and result.input_summary.get('Gender') == g %}selected{% endif %}>
-                      {{ g }}
-                    </option>
-                    {% endfor %}
-                  </select>
-                </div>
+                  <!-- Categorical fields -->
+                  {% for col in ['sex', 'cp', 'fbs', 'restecg', 'exang', 'slope', 'thal'] %}
+                  <div class="col-sm-6">
+                    <label class="vx-form-label" for="{{ col }}">{{ labels[col] }}</label>
+                    <select class="form-select vx-select-field" id="{{ col }}" name="{{ col }}" required>
+                      <option value="" disabled {% if not input_summary.get(col) %}selected{% endif %}>Pilih {{ col }}…
+                      </option>
+                      {% for opt in options[col] %}
+                      {% set val = opt.split(' ')[0] %}
+                      <option value="{{ val }}" {% if input_summary.get(col)|string==val|string or
+                        input_summary.get(col)|string==val|string ~ '.0' %}selected{% endif %}>
+                        {{ opt }}
+                      </option>
+                      {% endfor %}
+                    </select>
+                    <div class="vx-form-hint text-muted mt-1" style="font-size: 0.8rem;"><i
+                        class="bi bi-info-circle me-1"></i>{{ hints[col] }}</div>
+                  </div>
+                  {% endfor %}
 
-                <!-- Education Level -->
-                <div class="col-sm-6">
-                  <label class="vx-form-label" for="Education_Level">
-                    <i class="bi bi-mortarboard me-1 text-success"></i>Education Level
-                  </label>
-                  <select class="form-select vx-select-field" id="Education_Level" name="Education_Level" required>
-                    <option value="" disabled {% if not (result and result.input_summary.get('Education_Level')) %}selected{% endif %}>Select level…</option>
-                    {% for e in options.Education_Level %}
-                    <option value="{{ e }}"
-                      {% if result and result.input_summary.get('Education_Level') == e %}selected{% endif %}>
-                      {{ e }}
-                    </option>
-                    {% endfor %}
-                  </select>
-                </div>
-
-                <!-- Job Title -->
-                <div class="col-12">
-                  <label class="vx-form-label" for="Job_Title">
-                    <i class="bi bi-person-badge me-1 text-warning"></i>Job Title
-                  </label>
-                  <select class="form-select vx-select-field" id="Job_Title" name="Job_Title" required>
-                    <option value="" disabled {% if not (result and result.input_summary.get('Job_Title')) %}selected{% endif %}>Select job title…</option>
-                    {% for j in options.Job_Title %}
-                    <option value="{{ j }}"
-                      {% if result and result.input_summary.get('Job_Title') == j %}selected{% endif %}>
-                      {{ j }}
-                    </option>
-                    {% endfor %}
-                  </select>
-                </div>
-
-                <!-- Country -->
-                <div class="col-sm-6">
-                  <label class="vx-form-label" for="Country">
-                    <i class="bi bi-globe2 me-1 vx-text-primary"></i>Country
-                  </label>
-                  <select class="form-select vx-select-field" id="Country" name="Country" required>
-                    <option value="" disabled {% if not (result and result.input_summary.get('Country')) %}selected{% endif %}>Select country…</option>
-                    {% for c in options.Country %}
-                    <option value="{{ c }}"
-                      {% if result and result.input_summary.get('Country') == c %}selected{% endif %}>
-                      {{ c }}
-                    </option>
-                    {% endfor %}
-                  </select>
-                </div>
-
-                <!-- Race -->
-                <div class="col-sm-6">
-                  <label class="vx-form-label" for="Race">
-                    <i class="bi bi-people me-1 vx-text-accent"></i>Race
-                  </label>
-                  <select class="form-select vx-select-field" id="Race" name="Race" required>
-                    <option value="" disabled {% if not (result and result.input_summary.get('Race')) %}selected{% endif %}>Select race…</option>
-                    {% for r in options.Race %}
-                    <option value="{{ r }}"
-                      {% if result and result.input_summary.get('Race') == r %}selected{% endif %}>
-                      {{ r }}
-                    </option>
-                    {% endfor %}
-                  </select>
-                </div>
-
-                <!-- Submit -->
-                <div class="col-12 pt-2">
-                  <button type="submit" class="btn vx-btn-primary w-100 d-flex align-items-center justify-content-center gap-2" id="btnPredict">
-                    <i class="bi bi-cpu-fill"></i>
-                    Run Prediction
-                  </button>
-                </div>
+                  <!-- Submit -->
+                  <div class="col-12 pt-3">
+                    <button type="submit"
+                      class="btn vx-btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+                      id="btnPredict">
+                      <i class="bi bi-cpu-fill"></i>
+                      Jalankan Prediksi Risiko Jantung
+                    </button>
+                  </div>
 
               </div><!-- /row g-3 -->
             </form>
@@ -187,30 +137,37 @@
       </div><!-- /form col -->
 
       <!-- ── Result Panel ──────────────────────────────────────────── -->
-      <div class="col-lg-6">
+      <div class="col-lg-5">
 
         {% if result and result.success %}
         <!-- SUCCESS RESULT -->
         <div class="vx-result-card vx-animate-fade-in-up mb-4" id="predictionResult">
           <div class="vx-result-header">
             <div class="vx-result-icon">
-              <i class="bi bi-check-circle-fill"></i>
+              {% if result.prediction == 1 %}
+              <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+              {% else %}
+              <i class="bi bi-shield-check text-success"></i>
+              {% endif %}
             </div>
             <div>
-              <p class="vx-result-label mb-0">Predicted Annual Salary</p>
-              <h2 class="vx-result-value mb-0">{{ result.formatted }}</h2>
+              <p class="vx-result-label mb-0">Hasil Prediksi Risiko</p>
+              <h3
+                class="vx-result-value mb-0 {% if result.prediction == 1 %}text-danger{% else %}text-success{% endif %}">
+                {{ result.formatted }}
+              </h3>
             </div>
           </div>
           <div class="vx-result-divider"></div>
           <div class="vx-result-summary">
             <p class="vx-result-summary-title mb-2">
-              <i class="bi bi-list-check me-2"></i>Input Summary
+              <i class="bi bi-list-check me-2"></i>Ringkasan Input Pasien
             </p>
             <div class="row g-2">
               {% for key, val in result.input_summary.items() %}
               <div class="col-sm-6">
                 <div class="vx-summary-item">
-                  <span class="vx-summary-key">{{ key | replace('_', ' ') }}</span>
+                  <span class="vx-summary-key">{{ labels.get(key, key) }}</span>
                   <span class="vx-summary-val">{{ val }}</span>
                 </div>
               </div>
@@ -224,70 +181,37 @@
         <div class="vx-card {% if not (result and result.success) %}vx-card-highlighted{% endif %}">
           <div class="vx-card-header d-flex align-items-center gap-2">
             <i class="bi bi-info-circle-fill vx-text-primary"></i>
-            Model Details
+            Informasi Model
           </div>
           <div class="vx-card-body">
             <table class="vx-model-info-table w-100">
               <tbody>
                 <tr>
-                  <td class="vx-info-label"><i class="bi bi-tag me-2 vx-text-primary"></i>Model</td>
-                  <td class="vx-info-value">Salary Prediction Model</td>
+                  <td class="vx-info-label"><i class="bi bi-tag me-2 vx-text-primary"></i>Sistem</td>
+                  <td class="vx-info-value">Prediksi Penyakit Jantung</td>
                 </tr>
                 <tr>
-                  <td class="vx-info-label"><i class="bi bi-diagram-3 me-2 text-success"></i>Algorithm</td>
-                  <td class="vx-info-value">Random Forest Regressor</td>
+                  <td class="vx-info-label"><i class="bi bi-diagram-3 me-2 text-success"></i>Algoritma</td>
+                  <td class="vx-info-value">Random Forest Classifier</td>
                 </tr>
                 <tr>
-                  <td class="vx-info-label"><i class="bi bi-graph-up me-2 vx-text-accent"></i>R² Score</td>
-                  <td class="vx-info-value"><strong class="text-success">0.9549</strong></td>
-                </tr>
-                <tr>
-                  <td class="vx-info-label"><i class="bi bi-arrows-expand-vertical me-2 text-danger"></i>MAE</td>
-                  <td class="vx-info-value">$7,335.20</td>
-                </tr>
-                <tr>
-                  <td class="vx-info-label"><i class="bi bi-reception-4 me-2 text-warning"></i>RMSE</td>
-                  <td class="vx-info-value">$11,356.48</td>
+                  <td class="vx-info-label"><i class="bi bi-graph-up me-2 vx-text-accent"></i>Akurasi</td>
+                  <td class="vx-info-value"><strong class="text-success">95.4%</strong></td>
                 </tr>
               </tbody>
             </table>
 
             <div class="vx-feature-tags mt-4">
-              <p class="text-muted small fw-semibold mb-2">Input Features Used:</p>
+              <p class="text-muted small fw-semibold mb-2">Parameter Digunakan:</p>
               <div class="d-flex flex-wrap gap-2">
-                {% for col in ['Age', 'Years of Experience', 'Gender', 'Education Level', 'Job Title', 'Country', 'Race'] %}
+                {% for col in ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach', 'exang', 'oldpeak',
+                'slope', 'ca', 'thal'] %}
                 <span class="vx-feature-tag-pill">{{ col }}</span>
                 {% endfor %}
               </div>
             </div>
           </div>
         </div>
-
-        <!-- Guide card when no result yet -->
-        {% if not (result and result.success) %}
-        <div class="vx-card mt-4">
-          <div class="vx-card-header d-flex align-items-center gap-2">
-            <i class="bi bi-lightbulb-fill text-warning"></i>
-            How It Works
-          </div>
-          <div class="vx-card-body">
-            <ul class="vx-checklist">
-              <li>
-                <i class="bi bi-1-circle-fill vx-text-primary me-2"></i>
-                <div>Fill in all the <strong>7 input fields</strong> on the left</div>
-              </li>
-              <li>
-                <i class="bi bi-2-circle-fill vx-text-accent me-2"></i>
-                <div>Click <strong>Run Prediction</strong> to submit</div>
-              </li>
-              <li>
-                <i class="bi bi-3-circle-fill text-success me-2"></i>
-                <div>The model returns an <strong>estimated annual salary</strong> in USD</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-        {% endif %}
 
       </div><!-- /result col -->
     </div><!-- /row -->

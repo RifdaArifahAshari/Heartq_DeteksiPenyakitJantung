@@ -1,5 +1,5 @@
 /**
- * Veltrix – main.js
+ * Heartq – main.js
  * Minimal, focused JavaScript for UI enhancements.
  * No frameworks required – vanilla JS only.
  */

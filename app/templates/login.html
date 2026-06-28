@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Login{% endblock %}
-{% block meta_description %}Sign in to your Veltrix developer account to manage model deployments.{% endblock %}
+{% block title %}Masuk{% endblock %}
+{% block meta_description %}Masuk ke akun Heartq Anda untuk menggunakan sistem prediksi penyakit jantung.{% endblock %}
 
 {% block content %}
 <section class="vx-auth-section d-flex align-items-center py-5">
@@ -15,11 +15,11 @@
           <!-- Header -->
           <div class="vx-auth-card-header text-center mb-4">
             <a href="{{ url_for('main.landing') }}" class="d-inline-flex flex-column align-items-center gap-2 mb-3">
-              <img src="{{ url_for('static', filename='img/vertix-logo.png') }}" alt="Veltrix Logo" class="vx-auth-logo" style="max-height: 48px;" />
-              <img src="{{ url_for('static', filename='img/vertix-text-name.png') }}" alt="Veltrix Name" style="max-height: 20px;" />
+              <img src="{{ url_for('static', filename='img/logo-heartq.png') }}" alt="Heartq Logo" class="vx-auth-logo" style="max-height: 48px;" />
+              <img src="{{ url_for('static', filename='img/logo-heartq.png') }}" alt="Heartq Name" style="max-height: 20px;" />
             </a>
-            <h1 class="h5 vx-auth-title mt-2">Welcome Back</h1>
-            <p class="text-muted small">Sign in to your model deployment control panel</p>
+            <h1 class="h5 vx-auth-title mt-2">Selamat Datang Kembali</h1>
+            <p class="text-muted small">Masuk ke panel kontrol sistem prediksi Anda</p>
           </div>
 
           <!-- Login form -->
@@ -27,7 +27,7 @@
 
             <!-- Email -->
             <div class="mb-3">
-              <label for="email" class="form-label vx-form-label">Email address</label>
+              <label for="email" class="form-label vx-form-label">Alamat Email</label>
               <div class="input-group vx-input-group">
                 <span class="input-group-text vx-input-icon">
                   <i class="bi bi-envelope"></i>
@@ -37,7 +37,7 @@
                   class="form-control vx-input"
                   id="email"
                   name="email"
-                  placeholder="developer@example.com"
+                  placeholder="pengguna@contoh.com"
                   autocomplete="email"
                   required
                 />
@@ -47,7 +47,7 @@
             <!-- Password -->
             <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center">
-                <label for="password" class="form-label vx-form-label mb-0">Password</label>
+                <label for="password" class="form-label vx-form-label mb-0">Kata Sandi</label>
               </div>
               <div class="input-group vx-input-group mt-1">
                 <span class="input-group-text vx-input-icon">
@@ -82,21 +82,21 @@
                 name="remember"
               />
               <label class="form-check-label small text-muted mb-0" for="remember">
-                Keep me signed in
+                Ingat saya
               </label>
             </div>
 
             <!-- Submit -->
             <button type="submit" class="btn vx-btn-primary w-100 py-2" id="loginBtn">
-              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In to Dashboard
+              <i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Dashboard
             </button>
 
           </form><!-- /form -->
 
           <!-- Footer -->
           <p class="text-center text-muted small mt-4 mb-0">
-            Need a deployment account?
-            <a href="{{ url_for('auth.register') }}" class="vx-link">Create one</a>
+            Belum memiliki akun?
+            <a href="{{ url_for('auth.register') }}" class="vx-link">Buat sekarang</a>
           </p>
 
         </div><!-- /vx-auth-card -->

@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────
 #  app/models/user.py
-#  Veltrix – User model
+#  Heartq – User model
 #
 #  Inherits from Flask-Login's UserMixin which provides default
 #  implementations of is_authenticated, is_active, is_anonymous,

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Welcome{% endblock %}
-{% block meta_description %}Veltrix - The modern Flask starter framework for deploying Machine Learning, Data Science, and AI models.{% endblock %}
+{% block meta_description %}Heartq - Sistem Prediksi Penyakit Jantung menggunakan dataset heart_cleveland_upload.csv.{% endblock %}
 
 {% block content %}
 
@@ -14,37 +14,39 @@
       <div class="col-lg-6 text-center text-lg-start">
 
         <!-- Render the brand logo and text name here -->
-        <div class="d-flex justify-content-center justify-content-lg-start align-items-center gap-3 mb-4 vx-animate-scale-in">
-          <img src="{{ url_for('static', filename='img/vertix-logo.png') }}" alt="Veltrix Logo" class="vx-hero-logo mb-0" style="max-height: 80px;" />
-          <img src="{{ url_for('static', filename='img/vertix-text-name.png') }}" alt="Veltrix Brand" class="vx-hero-text-name mb-0" style="max-height: 48px;" />
+        <div
+          class="d-flex justify-content-center justify-content-lg-start align-items-center gap-3 mb-4 vx-animate-scale-in">
+          <img src="{{ url_for('static', filename='img/logo-heartq.png') }}" alt="Heartq Logo"
+            class="vx-hero-logo mb-0" style="max-height: 80px;" />
         </div>
 
         <h1 class="vx-hero-title mb-4 vx-animate-fade-in-up vx-delay-100">
-          Deploy Models <br class="d-none d-md-block" />
-          <span class="vx-text-primary">Without Boilerplate.</span>
+          Deteksi dini<br class="d-none d-md-block" />
+          <span class="vx-text-primary">Resiko Penyakit Jantung.</span>
         </h1>
 
         <p class="vx-hero-subtitle mb-5 vx-animate-fade-in-up vx-delay-200">
-          Veltrix is a lightweight, ultra-clean Flask starter template designed specifically for 
-          <strong>Machine Learning, Data Science, and AI developers</strong>. Package your models, 
-          expose endpoints, manage users, and log predictions effortlessly.
+          DeteksiJantung.id adalah platform digital berbasis
+          <strong>Kecerdasan buatan</strong>. yang dirancang untuk membantu anda mengenali resiko penyakit jantung
+          secara dini.
+          Cukup dengan memasukkan beberapa indikator kesehatan dasar seperti usia, tekanan darah, kadar kolesterol,
+          dan kondisi detak jantung sistem kami akan langsung menganalisis tingkat risiko kesehatan jantung Anda dengan
+          cepat, mudah, dan akurat.
         </p>
 
-        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-5 vx-animate-fade-in-up vx-delay-300">
+        <div
+          class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-5 vx-animate-fade-in-up vx-delay-300">
           {% if current_user.is_authenticated %}
-            <a href="{{ url_for('main.dashboard') }}"
-               class="btn vx-btn-primary btn-lg px-4">
-              <i class="bi bi-grid-1x2 me-2"></i>Go to Dashboard
-            </a>
+          <a href="{{ url_for('main.dashboard') }}" class="btn vx-btn-primary btn-lg px-4">
+            <i class="bi bi-grid-1x2 me-2"></i>Go to Dashboard
+          </a>
           {% else %}
-            <a href="{{ url_for('auth.register') }}"
-               class="btn vx-btn-primary btn-lg px-4">
-              <i class="bi bi-rocket-takeoff me-2"></i>Register
-            </a>
-            <a href="{{ url_for('auth.login') }}"
-               class="btn vx-btn-outline-accent btn-lg px-4">
-              <i class="bi bi-box-arrow-in-right me-2"></i>Login
-            </a>
+          <a href="{{ url_for('auth.register') }}" class="btn vx-btn-primary btn-lg px-4">
+            <i class="bi bi-rocket-takeoff me-2"></i>Register
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn vx-btn-outline-accent btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </a>
           {% endif %}
         </div>
 
@@ -92,9 +94,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
   <div class="container">
 
     <div class="text-center mb-6">
-      <h2 class="vx-section-title mb-3">Model Deployment Made Simple</h2>
+      <h2 class="vx-section-title mb-3">Prediksi Penyakit Jantung Terpercaya</h2>
       <p class="vx-section-sub">
-        Everything you need to turn raw Jupyter Notebook code into production-ready prediction APIs.
+        Sistem ini menggunakan model machine learning terlatih dengan dataset heart_cleveland_upload.csv untuk memprediksi risiko penyakit jantung secara akurat.
       </p>
     </div>
 
@@ -106,9 +108,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
           <div class="vx-feature-icon vx-icon-blue">
             <i class="bi bi-cpu"></i>
           </div>
-          <h5 class="vx-feature-title">ML/AI Model Integration</h5>
+          <h5 class="vx-feature-title">Dataset Terpercaya</h5>
           <p class="vx-feature-text">
-            Load models serialized from Scikit-Learn, PyTorch, Keras, or ONNX directly inside the Flask application lifecycle.
+            Sistem prediksi dilatih menggunakan dataset medis terverifikasi heart_cleveland_upload.csv yang diakui secara global.
           </p>
         </div>
       </div>
@@ -119,9 +121,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
           <div class="vx-feature-icon vx-icon-purple">
             <i class="bi bi-shield-lock"></i>
           </div>
-          <h5 class="vx-feature-title">Secure API Authentication</h5>
+          <h5 class="vx-feature-title">Keamanan Data Pasien</h5>
           <p class="vx-feature-text">
-            Restrict model prediction endpoints to authorised users, secure client applications, or valid developer accounts.
+            Privasi data kesehatan Anda terjaga. Kami mengutamakan keamanan dalam memproses setiap parameter medis.
           </p>
         </div>
       </div>
@@ -132,9 +134,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
           <div class="vx-feature-icon vx-icon-green">
             <i class="bi bi-activity"></i>
           </div>
-          <h5 class="vx-feature-title">Prediction Logging</h5>
+          <h5 class="vx-feature-title">Riwayat Prediksi</h5>
           <p class="vx-feature-text">
-            Log model inputs, outputs, timestamps, and request volumes directly to SQLite or MySQL database backends.
+            Simpan dan pantau histori kesehatan jantung Anda dari waktu ke waktu secara mudah pada dashboard pengguna.
           </p>
         </div>
       </div>
@@ -145,9 +147,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
           <div class="vx-feature-icon vx-icon-orange">
             <i class="bi bi-speedometer2"></i>
           </div>
-          <h5 class="vx-feature-title">Optimised Performance</h5>
+          <h5 class="vx-feature-title">Performa Cepat & Akurat</h5>
           <p class="vx-feature-text">
-            Lightweight, stateless blueprint routing ensures minimal overhead and lightning-fast inference response times.
+            Analisis kondisi Anda secara instan dengan algoritma cerdas yang memberikan respons dalam hitungan detik.
           </p>
         </div>
       </div>
@@ -158,9 +160,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
           <div class="vx-feature-icon vx-icon-pink">
             <i class="bi bi-database-gear"></i>
           </div>
-          <h5 class="vx-feature-title">Data Pipeline Support</h5>
+          <h5 class="vx-feature-title">Parameter Medis Lengkap</h5>
           <p class="vx-feature-text">
-            Clean integration with custom processing pipelines, NumPy vector arrays, Pandas DataFrames, and JSON serializers.
+            Menganalisis berbagai indikator klinis penting seperti usia, tekanan darah, kolesterol, dan detak jantung.
           </p>
         </div>
       </div>
@@ -171,9 +173,9 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
           <div class="vx-feature-icon vx-icon-teal">
             <i class="bi bi-check-all"></i>
           </div>
-          <h5 class="vx-feature-title">Test-Driven Operations</h5>
+          <h5 class="vx-feature-title">Validasi Berbasis Medis</h5>
           <p class="vx-feature-text">
-            A comprehensive, pre-configured Pytest suite handles automated endpoint testing so you can upgrade models safely.
+            Hasil prediksi divalidasi berdasarkan kriteria pengujian model untuk memberikan rekomendasi medis dini.
           </p>
         </div>
       </div>
@@ -188,13 +190,12 @@ model = joblib.load(<span class="vx-str">"models/classifier.pkl"</span>)
 <section class="vx-cta py-7">
   <div class="container text-center">
     <div class="vx-cta-card vx-card mx-auto py-5 px-4">
-      <h2 class="vx-section-title mb-3">Ready to deploy your first model?</h2>
+      <h2 class="vx-section-title mb-3">Siap untuk Memeriksa Kesehatan Jantung Anda?</h2>
       <p class="text-muted mb-4">
-        Set up your secure, modern prediction dashboard in under 5 minutes.
+        Buat akun gratis dan mulai gunakan sistem prediksi kami.
       </p>
-      <a href="{{ url_for('auth.register') }}"
-         class="btn vx-btn-primary btn-lg px-5">
-        <i class="bi bi-rocket-takeoff me-2"></i>Create Framework Account
+      <a href="{{ url_for('auth.register') }}" class="btn vx-btn-primary btn-lg px-5">
+        <i class="bi bi-rocket-takeoff me-2"></i>Daftar Akun Sekarang
       </a>
     </div>
   </div>

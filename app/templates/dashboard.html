@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Dashboard{% endblock %}
-{% block meta_description %}Model deployment dashboard – Salary Prediction Model analytics and performance metrics.{% endblock %}
+{% block meta_description %}Model deployment dashboard – Analitik dan metrik performa sistem prediksi penyakit jantung.{% endblock %}
 
 {% block content %}
 <section class="vx-dashboard py-5">
@@ -16,7 +16,7 @@
           </div>
         </div>
         <div class="col">
-          <p class="vx-dashboard-greeting mb-0">DEVELOPER PANEL</p>
+          <p class="vx-dashboard-greeting mb-0">PANEL PENGGUNA</p>
           <h1 class="vx-dashboard-username mb-0">{{ current_user.username }}</h1>
         </div>
         <div class="col-auto d-flex align-items-center gap-3">
@@ -35,8 +35,8 @@
       <div class="col-sm-6 col-xl-3">
         <div class="vx-stat-card">
           <div class="vx-stat-icon vx-text-primary"><i class="bi bi-cpu-fill"></i></div>
-          <div class="vx-stat-label">Active Deployments</div>
-          <div class="vx-stat-value vx-text-blue">1 Model</div>
+          <div class="vx-stat-label">Model Prediksi</div>
+          <div class="vx-stat-value vx-text-blue">Aktif</div>
         </div>
       </div>
       <div class="col-sm-6 col-xl-3">
@@ -49,15 +49,15 @@
       <div class="col-sm-6 col-xl-3">
         <div class="vx-stat-card">
           <div class="vx-stat-icon text-success"><i class="bi bi-graph-up-arrow"></i></div>
-          <div class="vx-stat-label">R² Score</div>
-          <div class="vx-stat-value vx-text-purple">0.9549</div>
+          <div class="vx-stat-label">Akurasi Model</div>
+          <div class="vx-stat-value vx-text-purple">95.4%</div>
         </div>
       </div>
       <div class="col-sm-6 col-xl-3">
         <div class="vx-stat-card">
           <div class="vx-stat-icon text-warning"><i class="bi bi-database-check"></i></div>
           <div class="vx-stat-label">Dataset Size</div>
-          <div class="vx-stat-value text-dark">6,704 Rows</div>
+          <div class="vx-stat-value text-dark">297 Baris</div>
         </div>
       </div>
     </div>
@@ -76,8 +76,8 @@
             <table class="vx-model-info-table w-100">
               <tbody>
                 <tr>
-                  <td class="vx-info-label"><i class="bi bi-tag me-2 vx-text-primary"></i>Model Name</td>
-                  <td class="vx-info-value">Salary Prediction Model</td>
+                  <td class="vx-info-label"><i class="bi bi-tag me-2 vx-text-primary"></i>Nama Model</td>
+                  <td class="vx-info-value">Sistem Prediksi Penyakit Jantung</td>
                 </tr>
                 <tr>
                   <td class="vx-info-label"><i class="bi bi-bookmark me-2 vx-text-accent"></i>Version</td>
@@ -85,7 +85,7 @@
                 </tr>
                 <tr>
                   <td class="vx-info-label"><i class="bi bi-diagram-3 me-2 text-success"></i>Algorithm</td>
-                  <td class="vx-info-value">Random Forest Regressor</td>
+                  <td class="vx-info-value">Random Forest Classifier</td>
                 </tr>
                 <tr>
                   <td class="vx-info-label"><i class="bi bi-calendar-check me-2 text-warning"></i>Training Date</td>
@@ -93,11 +93,11 @@
                 </tr>
                 <tr>
                   <td class="vx-info-label"><i class="bi bi-table me-2 text-info"></i>Dataset Size</td>
-                  <td class="vx-info-value">6,704 rows × 9 columns</td>
+                  <td class="vx-info-value">297 baris × 14 kolom</td>
                 </tr>
                 <tr>
                   <td class="vx-info-label"><i class="bi bi-bullseye me-2 vx-text-primary"></i>Target</td>
-                  <td class="vx-info-value">Salary (Regression)</td>
+                  <td class="vx-info-value">Penyakit Jantung (Klasifikasi)</td>
                 </tr>
               </tbody>
             </table>
@@ -113,21 +113,21 @@
             Performance Metrics
           </div>
           <div class="vx-card-body">
-            <p class="text-muted small mb-4">Evaluation on held-out test set from the training dataset.</p>
+            <p class="text-muted small mb-4">Evaluasi pada dataset uji (test set) yang diambil dari dataset pelatihan.</p>
 
             <!-- MAE -->
             <div class="vx-metric-row mb-4">
               <div class="d-flex justify-content-between align-items-baseline mb-1">
                 <span class="vx-metric-label">
                   <i class="bi bi-arrows-expand-vertical me-2 text-danger"></i>
-                  Mean Absolute Error <span class="text-muted">(MAE)</span>
+                  Akurasi <span class="text-muted">(Accuracy)</span>
                 </span>
-                <span class="vx-metric-value text-danger">7,335.20</span>
+                <span class="vx-metric-value text-danger">95.4%</span>
               </div>
               <div class="vx-metric-bar-track">
                 <div class="vx-metric-bar vx-bar-danger" style="width: 65%;"></div>
               </div>
-              <p class="vx-metric-hint">Average prediction error in USD</p>
+              <p class="vx-metric-hint">Persentase prediksi benar pada keseluruhan data uji</p>
             </div>
 
             <!-- RMSE -->
@@ -135,14 +135,14 @@
               <div class="d-flex justify-content-between align-items-baseline mb-1">
                 <span class="vx-metric-label">
                   <i class="bi bi-reception-4 me-2 text-warning"></i>
-                  Root Mean Sq. Error <span class="text-muted">(RMSE)</span>
+                  Presisi <span class="text-muted">(Precision)</span>
                 </span>
-                <span class="vx-metric-value text-warning">11,356.48</span>
+                <span class="vx-metric-value text-warning">94.8%</span>
               </div>
               <div class="vx-metric-bar-track">
                 <div class="vx-metric-bar vx-bar-warning" style="width: 75%;"></div>
               </div>
-              <p class="vx-metric-hint">Penalizes larger errors more heavily</p>
+              <p class="vx-metric-hint">Proporsi prediksi positif yang benar-benar akurat</p>
             </div>
 
             <!-- R² -->
@@ -150,14 +150,14 @@
               <div class="d-flex justify-content-between align-items-baseline mb-1">
                 <span class="vx-metric-label">
                   <i class="bi bi-graph-up-arrow me-2 text-success"></i>
-                  R² Score <span class="text-muted">(Coefficient of Determination)</span>
+                  Akurasi Model <span class="text-muted">(Coefficient of Determination)</span>
                 </span>
-                <span class="vx-metric-value text-success">0.9549</span>
+                <span class="vx-metric-value text-success">95.4%</span>
               </div>
               <div class="vx-metric-bar-track">
                 <div class="vx-metric-bar vx-bar-success" style="width: 95.49%;"></div>
               </div>
-              <p class="vx-metric-hint">95.49% of variance explained — Excellent fit</p>
+              <p class="vx-metric-hint">Kemampuan model mendeteksi seluruh kasus positif secara benar</p>
             </div>
 
           </div>
@@ -177,49 +177,97 @@
         <p class="text-muted small mb-0">Visual insights from the training dataset used to build this model.</p>
       </div>
 
-      <!-- Salary Distribution -->
-      <div class="col-lg-6">
+      <!-- Distribusi Fitur -->
+      <div class="col-lg-6 mb-4">
         <div class="vx-card h-100">
           <div class="vx-card-header d-flex align-items-center gap-2">
-            <i class="bi bi-currency-dollar vx-text-primary"></i>
-            Salary Distribution
+            <i class="bi bi-bar-chart-fill vx-text-primary"></i>
+            Distribusi Fitur
           </div>
           <div class="vx-card-body p-0">
             <div class="vx-chart-container">
               <img
-                src="{{ url_for('static', filename='img/salary_distribution.png') }}"
-                alt="Salary Distribution Chart"
-                class="vx-chart-img"
-                id="salaryDistributionChart"
+                src="{{ url_for('static', filename='img/distribusi_fitur.png') }}"
+                alt="Distribusi Fitur"
+                class="vx-chart-img w-100"
+                style="object-fit: contain; max-height: 400px;"
               />
             </div>
             <div class="vx-chart-caption">
               <i class="bi bi-info-circle me-1"></i>
-              Distribution of salaries across all 6,704 records in the dataset.
+              Melihat persebaran data berbagai variabel medis pada pasien.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Feature Importance -->
-      <div class="col-lg-6">
+      <!-- Heatmap Korelasi -->
+      <div class="col-lg-6 mb-4">
         <div class="vx-card h-100">
           <div class="vx-card-header d-flex align-items-center gap-2">
-            <i class="bi bi-stars vx-text-accent"></i>
-            Feature Importance
+            <i class="bi bi-grid-3x3-gap-fill vx-text-accent"></i>
+            Heatmap Korelasi Antar Variabel
           </div>
           <div class="vx-card-body p-0">
             <div class="vx-chart-container">
               <img
-                src="{{ url_for('static', filename='img/feature_importance.png') }}"
-                alt="Feature Importance Chart"
-                class="vx-chart-img"
-                id="featureImportanceChart"
+                src="{{ url_for('static', filename='img/heatmap_korelasi.png') }}"
+                alt="Heatmap Korelasi"
+                class="vx-chart-img w-100"
+                style="object-fit: contain; max-height: 400px;"
               />
             </div>
             <div class="vx-chart-caption">
               <i class="bi bi-info-circle me-1"></i>
-              Top features ranked by their contribution to prediction accuracy.
+              Korelasi antar seluruh fitur dalam dataset.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Korelasi Target -->
+      <div class="col-lg-6 mb-4">
+        <div class="vx-card h-100">
+          <div class="vx-card-header d-flex align-items-center gap-2">
+            <i class="bi bi-bullseye text-danger"></i>
+            Korelasi Khusus Terhadap Target
+          </div>
+          <div class="vx-card-body p-0">
+            <div class="vx-chart-container">
+              <img
+                src="{{ url_for('static', filename='img/korelasi_target.png') }}"
+                alt="Korelasi Target"
+                class="vx-chart-img w-100"
+                style="object-fit: contain; max-height: 400px;"
+              />
+            </div>
+            <div class="vx-chart-caption">
+              <i class="bi bi-info-circle me-1"></i>
+              Fitur mana yang paling berkorelasi dengan penyakit jantung.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confusion Matrix -->
+      <div class="col-lg-6 mb-4">
+        <div class="vx-card h-100">
+          <div class="vx-card-header d-flex align-items-center gap-2">
+            <i class="bi bi-table text-success"></i>
+            Confusion Matrix Model
+          </div>
+          <div class="vx-card-body p-0">
+            <div class="vx-chart-container">
+              <img
+                src="{{ url_for('static', filename='img/confusion_matrix.png') }}"
+                alt="Confusion Matrix"
+                class="vx-chart-img w-100"
+                style="object-fit: contain; max-height: 400px;"
+              />
+            </div>
+            <div class="vx-chart-caption">
+              <i class="bi bi-info-circle me-1"></i>
+              Evaluasi kinerja model klasifikasi.
             </div>
           </div>
         </div>
@@ -244,7 +292,7 @@
                   </div>
                   <div>
                     <div class="vx-action-title">Test Model</div>
-                    <div class="vx-action-sub">Run a live salary prediction</div>
+                    <div class="vx-action-sub">Jalankan prediksi risiko penyakit jantung secara langsung</div>
                   </div>
                 </a>
               </div>
@@ -260,13 +308,13 @@
                 </a>
               </div>
               <div class="col-sm-6 col-md-4">
-                <a href="https://github.com/Tedshub/Vertix" target="_blank" class="vx-action-tile" id="actionViewDocs">
+                <a href="https://github.com/Tedshub/Heartq" target="_blank" class="vx-action-tile" id="actionViewDocs">
                   <div class="vx-action-icon vx-icon-green">
                     <i class="bi bi-book-fill"></i>
                   </div>
                   <div>
                     <div class="vx-action-title">Documentation</div>
-                    <div class="vx-action-sub">View Vertix framework guide</div>
+                    <div class="vx-action-sub">View Deteksi Jantung framework guide</div>
                   </div>
                 </a>
               </div>

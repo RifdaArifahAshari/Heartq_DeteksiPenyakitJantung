@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------
 #  run.py
-#  Veltrix - Application entry point.
+#  Heartq - Application entry point.
 # -----------------------------------------------------------------
 
 import os
@@ -15,5 +15,5 @@ if __name__ == "__main__":
     port  = int(os.environ.get("FLASK_RUN_PORT", 5000))
     debug = os.environ.get("FLASK_DEBUG", "True").lower() in ("true", "1", "yes")
 
-    print(f"\n  * Veltrix is running -> http://{host}:{port}\n")
+    print(f"\n  * Heartq is running -> http://{host}:{port}\n")
     app.run(host=host, port=port, debug=debug)

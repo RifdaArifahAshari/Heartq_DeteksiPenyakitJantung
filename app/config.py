@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────
 #  app/config.py
-#  Veltrix – Configuration classes for different environments.
+#  Heartq – Configuration classes for different environments.
 #  Loaded by the application factory in app/__init__.py
 # ─────────────────────────────────────────────────────────────────
 

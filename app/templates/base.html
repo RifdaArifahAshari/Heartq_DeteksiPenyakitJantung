@@ -5,21 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Dynamic page title – child templates can override the "title" block -->
-  <title>{% block title %}Veltrix{% endblock %} | Veltrix Framework</title>
+  <title>{% block title %}Heartq{% endblock %} | Deteksi Jantung.id Framework</title>
 
   <meta name="description"
-        content="{% block meta_description %}Veltrix – A modern Flask starter framework.{% endblock %}" />
+        content="{% block meta_description %}Heartq – A modern Flask starter framework.{% endblock %}" />
         
   <!-- ── Favicon ───────────────────────────────────────────────── -->
   <link
     rel="icon"
     type="image/png"
-    href="{{ url_for('static', filename='img/vertix-logo.png') }}"
-  />
-
-  <link
-    rel="apple-touch-icon"
-    href="{{ url_for('static', filename='img/vertix-logo.png') }}"
+    href="{{ url_for('static', filename='img/logo-heartq.png') }}"
   />
 
   <!-- ── Bootstrap 5 CDN ───────────────────────────────────────── -->
@@ -75,8 +70,7 @@
 
       <!-- Brand logo / name -->
       <a class="navbar-brand vx-brand d-flex align-items-center gap-2" href="{{ url_for('main.landing') }}">
-        <img src="{{ url_for('static', filename='img/vertix-logo.png') }}" alt="Veltrix Logo" class="vx-navbar-logo" />
-        <img src="{{ url_for('static', filename='img/vertix-text-name.png') }}" alt="Veltrix Name" class="vx-navbar-text d-none d-sm-inline-block" />
+        <img src="{{ url_for('static', filename='img/logo-heartq.png') }}" alt="Heartq Logo" class="vx-navbar-logo" />
       </a>
 
       <!-- Mobile hamburger toggle -->
@@ -194,16 +188,15 @@
         <!-- Brand column -->
         <div class="col-md-4 text-center text-md-start">
           <span class="vx-brand d-flex align-items-center justify-content-center justify-content-md-start gap-2">
-            <img src="{{ url_for('static', filename='img/vertix-logo.png') }}" alt="Veltrix Logo" style="height: 24px;" />
-            <img src="{{ url_for('static', filename='img/vertix-text-name.png') }}" alt="Veltrix Name" style="height: 16px;" />
+            <img src="{{ url_for('static', filename='img/logo-heartq.png') }}" alt="Heartq Logo" style="height: 24px;" />
           </span>
-          <p class="vx-footer-tagline mt-1 mb-0">Modern ML, AI & Data Science Deployment Framework</p>
+          <p class="vx-footer-tagline mt-1 mb-0">Sistem Prediksi Penyakit Jantung Berbasis AI</p>
         </div>
 
         <!-- Copyright column -->
         <div class="col-md-8 text-center text-md-end">
           <p class="vx-footer-copy mb-0">
-            &copy; {{ now().year }} Veltrix. MIT License.
+            &copy; {{ now().year }} . DeteksiJantung. Id MIT License.
           </p>
         </div>
 

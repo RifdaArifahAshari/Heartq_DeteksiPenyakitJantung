@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────
 #  app/routes/main.py
-#  Veltrix – Main Blueprint
+#  Heartq – Main Blueprint
 #
 #  Handles public-facing pages:
 #    GET  /           → landing page

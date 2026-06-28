@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/static/img/full-logo.png" alt="Veltrix Logo" width="100%">
+  <img src="app/static/img/full-logo.png" alt="Heartq Logo" width="100%">
 </p>
 
 # Vertrix
@@ -41,8 +41,8 @@
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Tedshub/Vertix.git
-cd veltrix
+git clone https://github.com/Tedshub/Heartq.git
+cd heartq
 ```
 
 ---
@@ -178,12 +178,12 @@ Then open your browser at: **http://127.0.0.1:5000**
 
 2. Update your `.env`:
    ```env
-   DATABASE_URL=mysql+pymysql://username:password@localhost/veltrix_db
+   DATABASE_URL=mysql+pymysql://username:password@localhost/heartq_db
    ```
 
 3. Create the database in MySQL:
    ```sql
-   CREATE DATABASE veltrix_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE heartq_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
 4. Run migrations:
@@ -217,7 +217,7 @@ pytest --cov=app --cov-report=term-missing
 ## Project Structure
 
 ```text
-veltrix/
+heartq/
 │
 ├── app/
 │   ├── __init__.py          # Application factory (create_app)
@@ -290,7 +290,7 @@ veltrix/
 
 - **Add a new route:** Create a file in `app/routes/`, define a Blueprint, and register it in `app/__init__.py`.
 - **Add a new model:** Create a file in `app/models/`, then run `flask db migrate && flask db upgrade`.
-- **Change branding:** Search for "Veltrix" in `app/templates/` and `app/static/`.
+- **Change branding:** Search for "Heartq" in `app/templates/` and `app/static/`.
 - **Change colour palette:** Edit the CSS custom properties (`:root { ... }`) at the top of `app/static/css/style.css`.
 
 ---
