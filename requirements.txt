@@ -8,7 +8,7 @@ email-validator==2.1.1
 
 # ML dependencies (version locked to ensure compatibility with the trained model)
 numpy>=2.0.0
-pandas==2.2.2
+pandas==2.2.3
 scikit-learn==1.6.1
 joblib==1.4.2
 gunicorn
